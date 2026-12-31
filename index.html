@@ -144,19 +144,23 @@ $('mute').onclick=()=>{song.paused?song.play():song.pause();$('mute').textConten
 const TARGET=location.search.includes('test')?null:new Date(2027,0,1).getTime();
 let target=TARGET, offset=0, done=false, parts=[];
 function night(){
- pages.forEach(p=>p.classList.remove('on'));$('night').classList.add('on');
+ pages.forEach(p=>p.classList.remove('on'));
+ $('night').classList.add('on');
  document.querySelectorAll('.hearts').forEach(h=>h.remove());
  song.play().catch(()=>$('mute').textContent='🔈 Song on');
- if(!target){target=new Date(2027,0,1).getTime();offset=target-Date.now()-10000}
- tick();setInterval(tick,250);draw();
-}
-function tick(){
- const d=new Date(Date.now()+offset), s=d.getSeconds(), m=d.getMinutes();
- $('h').style.transform=`rotate(${d.getHours()*30+m/2}deg)`;
- $('m').style.transform=`rotate(${m*6}deg)`;
- $('s').style.transform=`rotate(${s*6}deg)`;
- $('digi').textContent=d.toLocaleTimeString();
- if(!done&&d.getTime()>=target){done=true;$('msg').className='big';$('msg').innerHTML='Happy New Year<br>Tanvi 💗'}
+ draw();
+ const L=["Are you ready to end this year with me and step into a new one?",
+  "Is saal ki har yaad mein tum ho 💫",
+  "Thank you mere saath rehne ke liye 🤍",
+  "Naye saal mein bhi haath pakde rehna 🤝",
+  "Happy New Year<br>Tanvi 💗"];
+ let i=0;
+ const show=()=>{
+  $('msg').innerHTML=L[i];
+  if(++i<L.length) setTimeout(show,4000);
+  else {done=true;$('msg').className='big';}
+ };
+ show();
 }
 const cv=$('sky'),x=cv.getContext('2d');
 const stars=Array.from({length:120},()=>[Math.random(),Math.random()*.7,Math.random()*1.6+.3]);
